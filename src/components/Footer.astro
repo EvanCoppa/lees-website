@@ -1,21 +1,36 @@
 ---
-const services = [
-  ["/veneers", "Veneers & Smile Design"],
-  ["/implants", "Dental Implants"],
-  ["/invisalign", "Invisalign"],
-  ["/botox", "Botox® Treatments"],
-  ["/restorative", "Crown & Bridge"],
-  ["/teeth-whitening", "Teeth Whitening"],
-  ["/preventive-care", "Preventive Care"],
-  ["/urgent-care", "Emergency Care"],
-  ["/family-care", "Family & Pediatric"],
+import LanguageToggle from "./LanguageToggle.astro";
+import { useT, localizedPath } from "../i18n";
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useT(locale);
+const path = Astro.url.pathname;
+
+const services: [string, string][] = [
+  [localizedPath("/veneers", locale), t.services.veneers],
+  [localizedPath("/implants", locale), t.services.implants],
+  [localizedPath("/invisalign", locale), t.services.invisalign],
+  [localizedPath("/botox", locale), t.services.botox],
+  [localizedPath("/restorative", locale), t.services.crown],
+  [localizedPath("/teeth-whitening", locale), t.services.whitening],
+  [localizedPath("/preventive-care", locale), t.services.preventive],
+  [localizedPath("/urgent-care", locale), t.services.emergency],
+  [localizedPath("/family-care", locale), t.services.family],
 ];
 
-const practice = [
-  ["/experience", "The MEMI Experience"],
-  ["/#team", "Our Team"],
-  ["/insurance", "Insurance & Payment"],
-  ["#nyc", "NYC · Opening 2027"],
+const homeAnchor = (hash: string) =>
+  locale === "ko" ? `/ko${hash}` : hash;
+
+const practice: [string, string][] = [
+  [localizedPath("/experience", locale), t.footer.experienceLink],
+  [homeAnchor("/#team"), t.footer.teamLink],
+  [localizedPath("/insurance", locale), t.footer.insuranceLink],
+  ["#nyc", t.footer.nyc],
 ];
 ---
 
@@ -26,13 +41,16 @@ const practice = [
         <span class="brand-mark">MEMI</span>
         <span class="brand-sub">DENTAL</span>
       </div>
-      <p>Closter, New Jersey</p>
-      <p>Korean &amp; English · 한국어 상담 가능</p>
-      <p class="muted">Formerly Glow Dental</p>
+      <p>{t.footer.address}</p>
+      <p>{t.footer.bilingual}</p>
+      <p class="muted">{t.footer.formerly}</p>
+      <div class="footer-lang">
+        <LanguageToggle locale={locale} pathname={path} variant="footer" />
+      </div>
     </div>
 
     <div class="block">
-      <h4>Services</h4>
+      <h4>{t.footer.services}</h4>
       <ul>
         {services.map(([href, label]) => (
           <li><a href={href}>{label}</a></li>
@@ -41,7 +59,7 @@ const practice = [
     </div>
 
     <div class="block">
-      <h4>Practice</h4>
+      <h4>{t.footer.practice}</h4>
       <ul>
         {practice.map(([href, label]) => (
           <li><a href={href}>{label}</a></li>
@@ -50,17 +68,17 @@ const practice = [
     </div>
 
     <div class="block">
-      <h4>Contact</h4>
+      <h4>{t.footer.contact}</h4>
       <ul>
-        <li><a href="#book">Book a Consultation</a></li>
-        <li>Closter, NJ 07624</li>
+        <li><a href="#book">{t.footer.bookLink}</a></li>
+        <li>{t.footer.address}</li>
         <li><a href="https://instagram.com/smiledoctorlee" target="_blank" rel="noopener">@smiledoctorlee</a></li>
       </ul>
     </div>
   </div>
 
   <div class="legal">
-    <span>© 2026 MEMI Dental · Closter, NJ · All Rights Reserved</span>
+    <span>{t.footer.rights}</span>
   </div>
 </footer>
 
@@ -109,6 +127,10 @@ const practice = [
   .block .muted {
     color: #8a7e6e;
     margin-top: 10px;
+  }
+
+  .footer-lang {
+    margin-top: 22px;
   }
 
   h4 {

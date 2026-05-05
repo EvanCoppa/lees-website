@@ -6,6 +6,9 @@ import Button from "../components/Button.astro";
 import BeforeAfter from "../components/BeforeAfter.astro";
 import TopicRow from "../components/TopicRow.astro";
 import Placeholder from "../components/Placeholder.astro";
+import invisalignCase1 from "../assets/invisalign/case1.png";
+import invisalignCase2 from "../assets/invisalign/case2.png";
+import invisalignCase3 from "../assets/invisalign/case3.png";
 
 const title = "Invisalign NJ | Certified Provider Closter & Bergen County | MEMI Dental";
 const description =
@@ -39,9 +42,9 @@ const description =
       Natural alignment. <em>Lasting results.</em>
     </h2>
     <div class="cases">
-      <BeforeAfter caseLabel="Case 1" />
-      <BeforeAfter caseLabel="Case 2" />
-      <BeforeAfter caseLabel="Case 3" />
+      <BeforeAfter caseLabel="Case 1" composite={invisalignCase1} />
+      <BeforeAfter caseLabel="Case 2" composite={invisalignCase2} />
+      <BeforeAfter caseLabel="Case 3" composite={invisalignCase3} />
     </div>
   </Section>
 

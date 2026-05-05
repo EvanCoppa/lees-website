@@ -1,9 +1,14 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
   label?: string;
   ratio?: string; /* e.g. "16/9", "4/3", "1/1" */
   height?: string; /* explicit min-height */
   variant?: "default" | "dotted";
+  image?: ImageMetadata;
+  alt?: string;
 }
 
 const {
@@ -11,6 +16,8 @@ const {
   ratio,
   height,
   variant = "default",
+  image,
+  alt,
 } = Astro.props;
 
 const style = [
@@ -21,8 +28,12 @@ const style = [
   .join(" ");
 ---
 
-<div class:list={["placeholder", `variant-${variant}`]} style={style}>
-  <span class="ph-label">{label}</span>
+<div class:list={["placeholder", `variant-${variant}`, image && "has-image"]} style={style}>
+  {image ? (
+    <Image src={image} alt={alt ?? label} class="ph-img" />
+  ) : (
+    <span class="ph-label">{label}</span>
+  )}
 </div>
 
 <style>
@@ -34,10 +45,21 @@ const style = [
     align-items: center;
     justify-content: center;
     color: var(--ink-faint);
+    overflow: hidden;
   }
   .variant-dotted {
     border-style: dashed;
     background: transparent;
+  }
+  .has-image {
+    border-style: solid;
+    background: var(--bg-card);
+  }
+  .ph-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .ph-label {
     font-family: var(--font-body);

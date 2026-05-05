@@ -1,0 +1,476 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Section from "../../components/Section.astro";
+import Eyebrow from "../../components/Eyebrow.astro";
+import Button from "../../components/Button.astro";
+import ServiceRow from "../../components/ServiceRow.astro";
+import PillarCard from "../../components/PillarCard.astro";
+import TeamCard from "../../components/TeamCard.astro";
+import TimelineEntry from "../../components/TimelineEntry.astro";
+import InsetCard from "../../components/InsetCard.astro";
+import drLeePhoto from "../../assets/intro-dr/Profile photos/JH_1413_1.jpg";
+
+const title = "미미 치과 (MEMI Dental) Closter NJ | 임플란트 · 라미네이트 · 종합 치과";
+const description =
+  "뉴저지 Closter의 코스메틱 · 임플란트 전문 한인 치과. 라미네이트, 임플란트, 인비절라인, 신경치료, 예방 치료. 한국어 상담 가능. 前 Glow Dental.";
+
+const services = [
+  {
+    category: "심미",
+    title: "라미네이트 · 스마일 디자인",
+    href: "/ko/veneers",
+    body: "수작업으로 제작되는 포세린 · 무삭제 라미네이트. 세계적 수준의 마스터 세라미스트와 협업. 치료 전 스마일 미리보기 제공. 이준호 원장은 국제 라미네이트 교육자입니다.",
+  },
+  {
+    category: "수술",
+    title: "임플란트",
+    href: "/ko/implants",
+    body: "단일 임플란트부터 전악 보철까지 10,000건 이상의 임상. 근거 중심의 정밀한 임플란트 수술 — 이준호 원장이 직접 진료합니다.",
+  },
+  {
+    category: "교정",
+    title: "인비절라인",
+    href: "/ko/invisalign",
+    body: "공인 인비절라인 제공자. 청소년 · 성인 모두를 위한 자연스럽고 효과적인 투명교정. 박지혜 원장이 진료합니다.",
+  },
+  {
+    category: "심미",
+    title: "보톡스 시술",
+    href: "/ko/botox",
+    body: "자연스러운 인상 개선을 위한 코스메틱 보톡스. TMJ 통증 완화 및 이갈이 치료에도 활용. 공인 보톡스 시술자, 박지혜 원장이 시술합니다.",
+  },
+  {
+    category: "보철",
+    title: "크라운 · 브릿지",
+    href: "/ko/restorative",
+    body: "자연치와 정밀하게 맞물리는 크라운과 브릿지. 기능과 심미를 동시에 회복시켜드립니다.",
+  },
+  {
+    category: "심미",
+    title: "치아 미백",
+    href: "/ko/teeth-whitening",
+    body: "전문가용 Zoom 미백 시술. 시판 제품보다 빠르고 안전하며 효과적입니다.",
+  },
+  {
+    category: "예방",
+    title: "예방 치료",
+    href: "/ko/preventive-care",
+    body: "이갈이용 맞춤형 나이트가드, 불소 도포, 수면 무호흡 구강 장치 — 문제가 발생하기 전에 건강을 지키는 진료입니다.",
+  },
+  {
+    category: "응급",
+    title: "응급 치과 진료",
+    href: "/ko/urgent-care",
+    body: "치통, 깨진 치아, 신경치료, 사랑니 발치. 당일 응급 진료 가능. 한국어 · 영어 응급 진료 팀.",
+  },
+  {
+    category: "가족",
+    title: "검진 · 가족 진료",
+    href: "/ko/family-care",
+    body: "스케일링 · 충치 치료 · 예방 진료까지 모든 연령대를 위한 종합 가족 치과. 따뜻하고 세심하며 꼼꼼한 진료의 시작입니다.",
+  },
+];
+---
+
+<Layout title={title} description={description} locale="ko">
+  <!-- HERO -->
+  <Section tone="default" id="top" pad="lg">
+    <div class="hero">
+      <Eyebrow>MEMI Dental · Closter, NJ · 前 Glow Dental</Eyebrow>
+
+      <h1 class="hero-h1">
+        모든 미소가 <em>편안하게 머무는 곳.</em>
+      </h1>
+
+      <p class="hero-sub">
+        코스메틱 · 임플란트 · 종합 치과 · 한국어 상담 가능 · 뉴저지 Closter,
+        Bergen County
+      </p>
+
+      <hr class="hairline" />
+
+      <p class="tagline">정밀한 진료 · 개인 맞춤 케어 · 오래 지속되는 아름다움</p>
+
+      <p class="lead">
+        간단한 정기검진부터 완전한 스마일 변화까지, MEMI Dental은 세련된
+        코스메틱 · 임플란트 전문성과 오랜 시간 신뢰해 오신 따뜻한 가족 같은
+        진료를 한 곳에서 제공합니다 — 뉴저지 Closter, 이곳에서.
+      </p>
+
+      <div class="glow-inset">
+        <p>
+          MEMI Dental은 Glow Dental의 자랑스러운 진화입니다. 그동안 쌓아온
+          신뢰와 관계는 그대로 유지하며, 더욱 확장된 전문성과 현대 치의학의
+          최고 수준을 더해 환자분과 가족을 계속해서 돌보겠습니다.
+        </p>
+      </div>
+
+      <p class="lead">
+        한국과 미국에서 10년 이상 임상을 이어온 코스메틱 · 임플란트 전문의이자
+        국제 교육자 <strong>이준호 원장</strong>과, 오랜 시간 따뜻함과 정밀함,
+        헌신으로 본 치과의 중심에 있어온 가족 치과 전문의 <strong>박지혜 원장</strong>이
+        함께 진료합니다.
+      </p>
+
+      <div class="hero-cta">
+        <Button href="#book">예약 문의</Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- PHILOSOPHY -->
+  <Section tone="alt" id="about">
+    <Eyebrow>진료 철학</Eyebrow>
+    <h2 class="philo-h2">
+      좋은 치료는 <em>정밀하고, 정직하며, 깊이 개인적이어야 합니다.</em>
+    </h2>
+    <p class="lead measure">
+      MEMI Dental은 한 가지 믿음 위에 세워졌습니다 — 좋은 진료는 오늘 아름답게
+      보여야 하고, 오랜 시간 건강하게 유지되어야 한다는 것. 스마일 디자인,
+      임플란트, 또는 가족이 신뢰할 수 있는 주치의를 찾으시든, 모든 환자분께
+      서두르지 않는 관심과 정직한 안내를 드립니다.
+    </p>
+
+    <hr class="rule-soft" />
+
+    <div class="pillars">
+      <PillarCard title="환자 중심">
+        모든 진료 계획은 한 가지 질문에서 시작됩니다 — 이 환자에게 진정으로
+        가장 좋은 것은 무엇인가? 이준호 원장과 박지혜 원장은 환자분의 이야기를
+        충분히 듣고 이해한 뒤, 정해진 틀이 아닌 환자분의 삶에 맞춘 치료를
+        설계합니다.
+      </PillarCard>
+      <PillarCard title="근거 중심">
+        저희의 임상 결정은 최신 연구와 10년 이상의 실제 임상 결과를 기반으로
+        합니다. 광범위한 연구와 자체 임상 결과의 장기 추적을 따르며, 근거가
+        진화함에 따라 진료 기준도 함께 발전시켜 왔습니다.
+      </PillarCard>
+      <PillarCard title="세련된 진료">
+        진정한 우수함은 절제와 정밀함에서 비롯됩니다 — 시간이 지나도 건강하고
+        기능적이며 우아하게 유지되는 결과를 만들기 위한 절제된 손길.
+      </PillarCard>
+    </div>
+  </Section>
+
+  <!-- SERVICES -->
+  <Section tone="default" id="services">
+    <Eyebrow>진료 안내</Eyebrow>
+    <h2 class="svc-h2">
+      뉴저지의 종합 치과 진료 <em>— 한 곳에서, 모든 진료를</em>
+    </h2>
+    <p class="lead measure">
+      충치 치료 · 크라운 · 임플란트부터 인비절라인 · 보톡스 · 수면 무호흡
+      치료 · 응급 진료까지 — MEMI Dental은 현대 치의학의 모든 영역을 정밀함과
+      따뜻함으로 제공합니다.
+    </p>
+
+    <div class="svc-card">
+      {services.map((s) => (
+        <ServiceRow category={s.category} title={s.title} href={s.href}>
+          {s.body}
+        </ServiceRow>
+      ))}
+    </div>
+  </Section>
+
+  <!-- TEAM -->
+  <Section tone="alt" id="team">
+    <Eyebrow>의료진 소개</Eyebrow>
+    <h2 class="philo-h2">
+      뉴저지 MEMI <em>의료진을 만나보세요</em>
+    </h2>
+    <p class="lead measure">
+      세계적 수준의 교육, 깊이 있는 임상 경험, 그리고 진심 어린 따뜻함을 모두
+      갖춘 의료진이 함께합니다 — MEMI Dental은 뉴저지와 뉴욕에서 가장 신뢰받는
+      한인 치과 중 하나입니다.
+    </p>
+
+    <div class="team-stack">
+      <TeamCard
+        name="이준호 원장 · DDS, MS"
+        title="설립자 · 공동 대표 · 코스메틱 · 임플란트 진료"
+        photoLabel="DR. LEE PHOTO"
+        image={drLeePhoto}
+        imageAlt="이준호 원장 · DDS, MS"
+      >
+        Rice 대학교 생명공학 학사 · 미시간 대학교 치의학 박사 · 서울대학교
+        치의학대학원 치주과 석사 · 박사 과정 수료. 한국과 미국에서 10년 이상의
+        임상 경험. 임플란트 10,000건 이상. SCI 논문 13편, 누적 인용 600회 이상.
+        2017년부터 국제 라미네이트 · 임플란트 교육자로 활동. 한국과 해외의
+        톱 아티스트, 운동선수, 공인을 진료한 셀럽 치과의. NY · NJ · IL 면허
+        보유.
+      </TeamCard>
+
+      <TeamCard
+        name="박지혜 원장 · DDS"
+        title="공동 대표 · 일반 치과 진료"
+        photoLabel="DR. J. PARK PHOTO"
+      >
+        브리티시컬럼비아 대학교 세포생물학 · 유전학 학사 · NYU 치과대학 DDS ·
+        컬럼비아 대학교 임플란트 임상. 공인 인비절라인 제공자. American
+        Academy of Facial Esthetics 공인 보톡스 시술자. American Academy of
+        Cosmetic Dentistry 및 American Academy of Clear Aligners 회원.
+      </TeamCard>
+
+      <TeamCard
+        name="박클라라 원장 · DDS"
+        title="진료의"
+        photoLabel="DR. C. PARK PHOTO"
+      >
+        에모리 대학교 학사 · NYU 치과대학 DDS. 공인 인비절라인 제공자.
+        열린 소통과 최신 근거 기반 치료에 대한 헌신을 바탕으로 한 환자 중심의
+        부드러운 진료.
+      </TeamCard>
+    </div>
+  </Section>
+
+  <!-- INSURANCE -->
+  <Section tone="default">
+    <Eyebrow>보험 · 결제</Eyebrow>
+    <h2 class="philo-h2">
+      뉴저지 치과 보험 <em>· 유연한 결제 플랜</em>
+    </h2>
+    <p class="lead measure">
+      MEMI Dental은 모든 가족이 보험 상황과 관계없이 양질의 치과 진료를 받을
+      수 있어야 한다고 믿습니다. 대부분의 주요 PPO 치과 보험을 받으며, 첫
+      방문부터 환자분의 혜택을 최대한 활용할 수 있도록 도와드립니다.
+    </p>
+
+    <div class="insurance-stack">
+      <InsetCard
+        title="MEMI 자체 멤버십 플랜"
+        subtitle="보험이 없으시다면? 문제없습니다."
+      >
+        <p>
+          단순하고 합리적인 멤버십 플랜 — 공제액, 대기 기간, 청구 거절이
+          없습니다. 자세한 내용은 담당자에게 문의해 주세요.
+        </p>
+      </InsetCard>
+
+      <InsetCard
+        title="치과 보험 · 결제 안내"
+        subtitle="환자분의 예산에 맞춥니다"
+      >
+        <ul>
+          <li>대부분의 주요 PPO 보험 적용</li>
+          <li>청구 · 사전 승인 업무 직접 처리</li>
+          <li>유연한 월별 결제 플랜 제공</li>
+          <li>CareCredit 및 파이낸싱 옵션</li>
+          <li>한국어 · 영어 결제 안내 가능</li>
+        </ul>
+      </InsetCard>
+    </div>
+  </Section>
+
+  <!-- JOURNEY -->
+  <Section tone="alt">
+    <Eyebrow>저희의 여정</Eyebrow>
+    <h2 class="philo-h2">
+      서울에서 뉴저지까지 <em>— 글로벌 스탠다드의 진료</em>
+    </h2>
+
+    <div class="timeline">
+      <TimelineEntry year="2016 — 2025" place="서울, 한국">
+        강남 청담동에서 MEMI Dental 설립. 10년 이상의 심미 정밀 진료, 국제
+        교육 활동, 세계적 수준의 코스메틱 · 임플란트 진료.
+      </TimelineEntry>
+      <TimelineEntry year="2026" place="Closter, NJ">
+        뉴저지에 MEMI Dental 오픈 — Glow Dental과의 파트너십을 통해, Bergen
+        County와 뉴욕 일대에 세련되고 글로벌 수준의 진료를 제공합니다.
+      </TimelineEntry>
+      <TimelineEntry
+        year="2027"
+        place="맨해튼, 뉴욕시"
+        tag="오픈 예정"
+      >
+        뉴욕시 중심부로의 확장. MEMI Dental의 비전 — 세련되고, 글로벌하며,
+        오래 지속되는 진료 — 가 계속해서 이어집니다.
+      </TimelineEntry>
+    </div>
+  </Section>
+
+  <!-- FINAL CTA -->
+  <Section tone="default" id="book" pad="lg">
+    <div class="final-cta">
+      <h2 class="final-h2">
+        당신의 미소가 <em>편안히 머물 곳을 찾으셨나요?</em>
+      </h2>
+      <p class="eyebrow center">
+        신환 환영 · Closter, NJ · 한국어 · English
+      </p>
+      <p class="final-body">
+        뉴저지 Closter에 위치한 저희 치과는 Bergen County, Fort Lee, Tenafly,
+        Englewood, Demarest 및 뉴욕 일대 환자분들이 편리하게 방문하실 수
+        있습니다. 한국어 상담 가능합니다.
+      </p>
+      <div class="final-action">
+        <Button href="#book">예약 문의</Button>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .hero {
+    max-width: 760px;
+  }
+  .hero-h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.18;
+    color: var(--ink);
+    margin: 0;
+  }
+  .hero-h1 em {
+    font-style: italic;
+  }
+  .hero-sub {
+    margin-top: 18px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--ink-muted);
+  }
+  .hairline {
+    border: 0;
+    height: 1px;
+    background: var(--rule);
+    margin: 28px 0 22px;
+    width: 100%;
+    max-width: 460px;
+  }
+  .tagline {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--ink-faint);
+    margin: 0 0 36px;
+  }
+  .lead {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 20px;
+  }
+  .glow-inset {
+    border: 1px solid var(--rule);
+    padding: 22px 26px;
+    background: var(--bg-alt);
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.85;
+    max-width: 60ch;
+    margin: 4px 0 26px;
+  }
+  .glow-inset p {
+    margin: 0;
+  }
+  .hero-cta {
+    margin-top: 28px;
+  }
+
+  .philo-h2,
+  .svc-h2,
+  .final-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+    max-width: 30ch;
+    margin: 18px 0 22px;
+  }
+
+  .rule-soft {
+    border: 0;
+    height: 1px;
+    background: var(--rule-soft);
+    margin: 56px 0 36px;
+    width: 100%;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px;
+  }
+
+  .svc-card {
+    margin-top: 56px;
+    background: var(--bg-alt);
+    border: 1px solid var(--rule-soft);
+    padding: 8px 36px;
+  }
+
+  .team-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-top: 48px;
+  }
+
+  .insurance-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 40px;
+    max-width: 760px;
+  }
+
+  .timeline {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 36px;
+  }
+
+  .final-cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .final-h2 {
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+    margin: 0;
+    max-width: 26ch;
+  }
+  .final-h2 em {
+    font-style: italic;
+  }
+  .center {
+    text-align: center;
+  }
+  .final-body {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.85;
+    max-width: 58ch;
+    margin: 6px 0 12px;
+  }
+  .final-action {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 880px) {
+    .pillars {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  @media (max-width: 560px) {
+    .svc-card {
+      padding: 0 22px;
+    }
+  }
+</style>

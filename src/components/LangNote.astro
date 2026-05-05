@@ -1,0 +1,30 @@
+---
+import { useT } from "../i18n";
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useT(locale);
+---
+
+<aside class="lang-note" role="note">
+  <p>{t.inProgress}</p>
+</aside>
+
+<style>
+  .lang-note {
+    border: 1px solid var(--rule);
+    background: var(--bg-alt);
+    padding: 14px 22px;
+    margin: 0 0 32px;
+    max-width: 760px;
+  }
+  .lang-note p {
+    margin: 0;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+</style>

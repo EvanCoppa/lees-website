@@ -1,5 +1,5 @@
 <script>
-  let { services } = $props();
+  let { services, labels, links } = $props();
   let open = $state(false);
   let servicesOpen = $state(false);
 
@@ -11,7 +11,7 @@
 </script>
 
 <nav class="desktop">
-  <a href="/#about">About</a>
+  <a href={links.about}>{labels.about}</a>
   <button
     class="services-trigger"
     class:active={servicesOpen}
@@ -22,7 +22,7 @@
     aria-haspopup="true"
     aria-expanded={servicesOpen}
   >
-    Services
+    {labels.services}
     {#if servicesOpen}
       <div
         class="flyout"
@@ -37,29 +37,29 @@
       </div>
     {/if}
   </button>
-  <a href="/experience">Experience</a>
-  <a href="/insurance">Insurance</a>
-  <a href="/urgent-care">Emergency</a>
+  <a href={links.experience}>{labels.experience}</a>
+  <a href={links.insurance}>{labels.insurance}</a>
+  <a href={links.emergency}>{labels.emergency}</a>
 </nav>
 
-<button class="hamburger" aria-label="Open menu" onclick={toggle}>
+<button class="hamburger" aria-label={labels.menuOpen} onclick={toggle}>
   <span></span>
   <span></span>
 </button>
 
 {#if open}
   <div class="drawer" role="dialog" aria-modal="true">
-    <button class="close" aria-label="Close menu" onclick={close}>×</button>
+    <button class="close" aria-label={labels.menuClose} onclick={close}>×</button>
     <div class="drawer-inner">
-      <a href="/" onclick={close}>Home</a>
-      <a href="/experience" onclick={close}>The MEMI Experience</a>
-      <span class="drawer-label">Services</span>
+      <a href={links.home} onclick={close}>{labels.home}</a>
+      <a href={links.experience} onclick={close}>{labels.experience}</a>
+      <span class="drawer-label">{labels.services}</span>
       {#each services as s}
         <a class="indent" href={s.href} onclick={close}>{s.label}</a>
       {/each}
-      <a href="/insurance" onclick={close}>Insurance</a>
-      <a href="/urgent-care" onclick={close}>Emergency</a>
-      <a class="drawer-cta" href="#book" onclick={close}>Book a Consultation</a>
+      <a href={links.insurance} onclick={close}>{labels.insurance}</a>
+      <a href={links.emergency} onclick={close}>{labels.emergency}</a>
+      <a class="drawer-cta" href="#book" onclick={close}>{labels.book}</a>
     </div>
   </div>
 {/if}

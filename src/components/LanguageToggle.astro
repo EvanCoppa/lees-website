@@ -1,0 +1,83 @@
+---
+import { localizedPath, LOCALE_LABELS, LOCALES } from "../i18n";
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  pathname?: string;
+  variant?: "default" | "footer" | "drawer";
+}
+
+const { locale, pathname, variant = "default" } = Astro.props;
+const path = pathname ?? Astro.url.pathname;
+---
+
+<div class:list={["lang-toggle", `variant-${variant}`]} aria-label="Language">
+  {
+    LOCALES.map((l, i) => (
+      <>
+        {i > 0 && <span class="sep" aria-hidden="true">|</span>}
+        {l === locale ? (
+          <span class="seg active" aria-current="true">{LOCALE_LABELS[l]}</span>
+        ) : (
+          <a
+            class="seg"
+            href={localizedPath(path, l)}
+            hreflang={l}
+            lang={l}
+          >{LOCALE_LABELS[l]}</a>
+        )}
+      </>
+    ))
+  }
+</div>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .seg {
+    color: var(--ink-faint);
+    transition: color 0.2s ease;
+  }
+  .seg.active {
+    color: var(--ink);
+  }
+  .seg:hover {
+    color: var(--ink);
+    opacity: 1;
+  }
+  .sep {
+    color: var(--rule);
+    font-weight: 400;
+  }
+
+  /* Footer variant — used on dark surface */
+  .variant-footer .seg {
+    color: #8a7e6e;
+  }
+  .variant-footer .seg.active {
+    color: #f4efe8;
+  }
+  .variant-footer .seg:hover {
+    color: #f4efe8;
+  }
+  .variant-footer .sep {
+    color: rgba(217, 207, 192, 0.18);
+  }
+
+  /* Drawer variant — larger, used in mobile drawer */
+  .variant-drawer {
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    gap: 14px;
+  }
+</style>

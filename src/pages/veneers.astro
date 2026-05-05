@@ -7,6 +7,13 @@ import BeforeAfter from "../components/BeforeAfter.astro";
 import TopicRow from "../components/TopicRow.astro";
 import Quote from "../components/Quote.astro";
 import Placeholder from "../components/Placeholder.astro";
+import smileDesigning from "../assets/cosmetic-dentistry/smile designing.jpeg";
+import veneerCase1Before from "../assets/cosmetic-dentistry/Smile Design Veneers/Case1_Bright/1.jpg";
+import veneerCase1After from "../assets/cosmetic-dentistry/Smile Design Veneers/Case1_Bright/2.jpg";
+import veneerCase2Before from "../assets/cosmetic-dentistry/Smile Design Veneers/Case 2_natural/DSC_6818.jpg";
+import veneerCase2After from "../assets/cosmetic-dentistry/Smile Design Veneers/Case 2_natural/DSC_6937.jpg";
+import veneerCase3Before from "../assets/cosmetic-dentistry/Diastema/No prep Veneer/case1/1.jpg";
+import veneerCase3After from "../assets/cosmetic-dentistry/Diastema/No prep Veneer/case1/3.jpg";
 
 const title = "Porcelain Veneers NJ | No-Prep Veneers & Smile Design Bergen County | MEMI Dental";
 const description =
@@ -45,9 +52,21 @@ const description =
     </p>
 
     <div class="cases">
-      <BeforeAfter caseLabel="Case 1" />
-      <BeforeAfter caseLabel="Case 2" />
-      <BeforeAfter caseLabel="Case 3" />
+      <BeforeAfter
+        caseLabel="Case 1 — Bright Smile Design"
+        before={veneerCase1Before}
+        after={veneerCase1After}
+      />
+      <BeforeAfter
+        caseLabel="Case 2 — Natural Smile Design"
+        before={veneerCase2Before}
+        after={veneerCase2After}
+      />
+      <BeforeAfter
+        caseLabel="Case 3 — No-Prep Veneers · Diastema Closure"
+        before={veneerCase3Before}
+        after={veneerCase3After}
+      />
       <BeforeAfter caseLabel="Case 4" />
       <BeforeAfter caseLabel="Case 5" />
     </div>
@@ -88,7 +107,12 @@ const description =
     </div>
 
     <div class="wide">
-      <Placeholder label="SMILE DESIGN PROCESS / PHOTO" height="320px" />
+      <Placeholder
+        label="SMILE DESIGN PROCESS / PHOTO"
+        height="320px"
+        image={smileDesigning}
+        alt="Dr. Lee sketching a smile design — Front view full smile principles"
+      />
     </div>
   </Section>
 

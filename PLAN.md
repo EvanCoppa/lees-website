@@ -87,10 +87,11 @@ Astro components (presentational, no JS):
 - `DifferenceCard.astro` — eyebrow label + bold title + body, used in 6-up grid on Experience page.
 - `Quote.astro` — centered italic pull quote with attribution underline.
 - `CTA.astro` — centered closing block (italic line, body, button).
+- `LanguageToggle.astro` — pill of two segments `EN | 한국어`, current locale highlighted, the other links to the matching page in the other locale (e.g. `/veneers` ⇄ `/ko/veneers`). Sits in the header (right of nav, before the CTA) and once in the footer brand block. Pure server-rendered — locale comes from the page's frontmatter, no JS needed for the toggle itself.
 
 Svelte components (interactive):
 
-- `NavMenu.svelte` — mobile drawer + services flyout for desktop. Hydrates with `client:load`.
+- `NavMenu.svelte` — mobile drawer + services flyout for desktop. Hydrates with `client:load`. Receives `locale` and `dict` props so its labels (About, Services, Experience, Insurance, Emergency, Book a Consultation) localize too. The mobile drawer also surfaces the language toggle as its first item.
 - `Reveal.svelte` — IntersectionObserver-based fade/translate-up wrapper for headings & cards. `client:visible`.
 
 Everything else is static Astro — no JS shipped to those routes.
@@ -186,7 +187,48 @@ Content for every page is verbatim from `website draft1.pdf` (already extracted)
 
 ---
 
-## 5. Tech Setup
+## 5. Localization — English / Korean
+
+Two locales, both first-class. The PDF was authored in English with a clear Korean audience (eyebrow has 한국어 상담 가능, every page mentions Korean-speaking staff, the IA already includes a `/ko` Korean page). The site needs a real toggle between them.
+
+**Routing model: directory-based, fully static.**
+
+- English at the root: `/`, `/veneers`, `/implants`, `/insurance`, …
+- Korean at `/ko/`: `/ko`, `/ko/veneers`, `/ko/implants`, `/ko/insurance`, …
+- The Korean routes mirror the English ones 1:1, so the toggle's "switch to Korean" link is mechanically the current path with `/ko` prepended (and vice-versa).
+- This keeps every page statically rendered, gives Korean its own indexable URLs (better SEO than client-side translation), and avoids runtime locale negotiation.
+
+**Why not `astro.config.mjs` `i18n` config?** Astro's built-in `i18n` is fine but adds prefix-strategy decisions. For a 2-locale, 12-page site, mirrored directories are simpler, more legible, and don't require config gymnastics.
+
+**Dictionary layout.**
+
+- `src/i18n/en.ts` and `src/i18n/ko.ts` export typed `Dictionary` objects.
+- Two scopes:
+  1. **Chrome strings** (header nav, footer headings, button labels, eyebrow phrases shared across pages) — live in the dictionaries.
+  2. **Page body copy** (hero paragraphs, service descriptions, etc.) — lives inline in each page file. We don't pretend to be a CMS; English pages stay English, Korean pages have their own Korean copy in `src/pages/ko/*.astro`.
+- `src/i18n/index.ts` exports `useT(locale)` returning `t("nav.book")` etc., plus `otherLocale(locale)` and `localizedPath(path, locale)` helpers used by the toggle.
+
+**`Layout.astro` accepts a `locale` prop.** Each page passes `locale="en"` or `locale="ko"`. `Layout` sets `<html lang={locale}>`, picks the chrome dictionary, and threads it down to `Header`/`Footer`/`NavMenu`/`LanguageToggle`. Adding `locale` to the Layout prop is the only API change pages have to absorb.
+
+**`LanguageToggle.astro` placement & behavior.**
+
+- Header: between the nav group and the `Book a Consultation` CTA.
+- Footer: bottom of the brand block.
+- Mobile: first item inside the drawer, before the nav links.
+- Visual: two short segments separated by a hairline divider — `EN  |  한국어`. Active locale is `--ink`, inactive is `--ink-faint` and is a real `<a>` to the mirrored path.
+- For Korean pages, fonts add **Noto Sans KR** as a body fallback so Hangul renders cleanly (Inter has no Korean glyphs).
+
+**SEO.** Each `<head>` includes:
+- `<link rel="alternate" hreflang="en" href="…">`
+- `<link rel="alternate" hreflang="ko" href="/ko…">`
+- `<link rel="alternate" hreflang="x-default" href="…">` (English).
+This is a small `Head.astro` partial included by `Layout.astro`.
+
+**Korean copy source.** v1 ships with the **chrome translated and the home page translated**. The other 11 Korean routes render with translated chrome + an English-fallback body marked with a `<p class="lang-note">번역 진행 중 — Translation in progress</p>` notice, so the toggle works on every page from day one without faking translations we don't have. Each page can be filled in as Dr. Lee provides Korean copy.
+
+---
+
+## 6. Tech Setup
 
 ```
 npm create astro@latest -- --template minimal --typescript strict --no-install --no-git .
@@ -196,14 +238,14 @@ npm i
 
 - TypeScript strict on.
 - Global CSS in `src/styles/global.css` with the tokens above + minimal reset.
-- Fonts via Google Fonts `<link rel="preconnect">` in `Layout.astro` (Cormorant Garamond 400/500/600 + italics; Inter 400/500).
+- Fonts via Google Fonts `<link rel="preconnect">` in `Layout.astro` (Cormorant Garamond 400/500/600 + italics; Inter 400/500; Noto Sans KR 400/500 for Korean fallback).
 - No client JS by default; only `NavMenu.svelte` (`client:load`) and `Reveal.svelte` (`client:visible`). Reveal can be skipped if it adds complexity — the design works fully static.
-- Per-page `<head>` `title` and `description` from each page's META DATA block in the PDF.
+- Per-page `<head>` `title` and `description` from each page's META DATA block in the PDF (Korean pages get translated meta).
 - Build: `npm run build`. Verify with `npm run dev` on `http://localhost:4321`.
 
 ---
 
-## 6. Build Order
+## 7. Build Order
 
 1. Scaffold + global styles + tokens + fonts.
 2. `Layout`, `Header`, `Footer` — verify on a stub home page.
@@ -211,14 +253,17 @@ npm i
 4. Composite components: `ServiceRow`, `TeamCard`, `PillarCard`, `TimelineEntry`, `DifferenceCard`, `BeforeAfter`, `CTA`.
 5. Home page (most components live here — proves the system).
 6. Remaining 11 pages, fastest to slowest: emergency → botox → whitening → preventive-care → invisalign → family-care → restorative → insurance → veneers → implants → experience.
-7. Mobile sweep (`< 720px`): single column, smaller display sizes, drawer nav.
-8. Build, then dev-serve, then click through every route.
+7. **Localization layer:** dictionaries (`en.ts`, `ko.ts`), `LanguageToggle.astro`, `useT` / `otherLocale` / `localizedPath` helpers, Noto Sans KR font load, `Layout` accepts `locale`, `hreflang` head tags.
+8. **Korean routes:** mirror all 12 paths under `/ko/*.astro`. Translate chrome and home; other pages render translated chrome + "Translation in progress" notice + English fallback body.
+9. Mobile sweep (`< 720px`): single column, smaller display sizes, drawer nav (drawer surfaces toggle as first item).
+10. Build, then dev-serve, then click through every route in both locales.
 
 ---
 
-## 7. Out of Scope (v1)
+## 8. Out of Scope (v1)
 
 - Real photography (placeholders only).
 - Real booking integration (CTA buttons are `<a>` to `#book` for now).
-- Korean-language `/ko` page (mock not provided beyond meta).
+- Full Korean translations of all 11 non-home pages — chrome translates, body renders with a translation-in-progress notice until copy is supplied.
+- Auto-redirect by `Accept-Language` — users opt in via the toggle, which keeps URLs predictable and prevents accidental locale flips.
 - CMS — content stays inline in `.astro` files; refactor to content collections later if it grows.

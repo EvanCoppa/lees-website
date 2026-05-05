@@ -1,18 +1,48 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
   caseLabel: string;
   height?: string;
+  before?: ImageMetadata;
+  after?: ImageMetadata;
+  composite?: ImageMetadata;
+  alt?: string;
 }
-const { caseLabel, height = "260px" } = Astro.props;
+const {
+  caseLabel,
+  height = "260px",
+  before,
+  after,
+  composite,
+  alt,
+} = Astro.props;
 ---
 
 <div class="case">
-  <div class="frame" style={`min-height:${height};`}>
-    <span class="midlabel">BEFORE</span>
-  </div>
-  <div class="frame" style={`min-height:${height};`}>
-    <span class="midlabel">AFTER</span>
-  </div>
+  {composite ? (
+    <div class="frame composite" style={`min-height:${height};`}>
+      <Image src={composite} alt={alt ?? caseLabel} class="ba-img" />
+    </div>
+  ) : (
+    <>
+      <div class="frame" style={`min-height:${height};`}>
+        {before ? (
+          <Image src={before} alt={`${alt ?? caseLabel} — before`} class="ba-img" />
+        ) : (
+          <span class="midlabel">BEFORE</span>
+        )}
+      </div>
+      <div class="frame" style={`min-height:${height};`}>
+        {after ? (
+          <Image src={after} alt={`${alt ?? caseLabel} — after`} class="ba-img" />
+        ) : (
+          <span class="midlabel">AFTER</span>
+        )}
+      </div>
+    </>
+  )}
   <p class="case-label">{caseLabel}</p>
 </div>
 
@@ -29,9 +59,27 @@ const { caseLabel, height = "260px" } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
   }
   .frame + .frame {
     border-top: 0;
+  }
+  .frame:has(.ba-img) {
+    border-style: solid;
+    border-color: var(--rule-soft);
+  }
+  .composite {
+    aspect-ratio: auto;
+  }
+  .ba-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .composite .ba-img {
+    object-fit: contain;
+    background: var(--bg-card);
   }
   .midlabel {
     font-family: var(--font-body);
