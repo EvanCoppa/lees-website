@@ -56,6 +56,8 @@ Routes (Astro file → URL):
 | `src/pages/family-care.astro` | `/family-care` | `10_family` |
 | `src/pages/teeth-whitening.astro` | `/teeth-whitening` | `11_whitening` |
 | `src/pages/insurance.astro` | `/insurance` | `12_insurance` |
+| `src/pages/ko/index.astro` | `/ko` | (Korean home) |
+| `src/pages/ko/[…].astro` | `/ko/<page>` | Korean equivalents of every English route |
 
 Header nav (mock, in order, condensed): `ABOUT  SERVICES  EXPERIENCE  INSURANCE  EMERGENCY` + right-aligned **`EN / 한국어`** language toggle + `BOOK A CONSULTATION` outline button. `SERVICES` is a hover/click flyout listing the eight services; `ABOUT` jumps to the team / philosophy section on home.
 
