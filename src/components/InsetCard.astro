@@ -1,0 +1,62 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+const { title, subtitle } = Astro.props;
+---
+
+<div class="inset">
+  {title && <h3 class="title">{title}</h3>}
+  {subtitle && <p class="sub">{subtitle}</p>}
+  <div class="body"><slot /></div>
+</div>
+
+<style>
+  .inset {
+    border: 1px solid var(--rule);
+    padding: 28px 32px;
+    background: transparent;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .sub {
+    margin: 0 0 16px;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .body {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  .body :global(ul) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .body :global(li) {
+    position: relative;
+    padding-left: 18px;
+  }
+  .body :global(li::before) {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 8px;
+    height: 1px;
+    background: var(--ink-faint);
+  }
+</style>

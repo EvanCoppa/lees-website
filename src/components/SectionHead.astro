@@ -1,0 +1,34 @@
+---
+interface Props {
+  eyebrow?: string;
+  align?: "left" | "center";
+}
+const { eyebrow, align = "left" } = Astro.props;
+---
+
+<div class:list={["section-head", `align-${align}`]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <slot />
+</div>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+  .align-center {
+    text-align: center;
+    align-items: center;
+  }
+  .eyebrow {
+    margin: 0;
+  }
+  @media (max-width: 720px) {
+    .section-head {
+      margin-bottom: 36px;
+      gap: 18px;
+    }
+  }
+</style>

@@ -1,0 +1,232 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import BeforeAfter from "../components/BeforeAfter.astro";
+import TopicRow from "../components/TopicRow.astro";
+
+const title = "Best Dental Implants NJ | 10,000+ Cases | Bergen County NJ Implant Dentist | MEMI Dental";
+const description =
+  "98.4% 10-year implant success rate. 10,000+ cases. Dr. Junho Lee — evidence-based, minimally invasive implant surgery in Closter, NJ. Less pain. Exceptional outcomes.";
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO -->
+  <Section tone="default" pad="lg">
+    <div class="hero">
+      <Eyebrow>Implant Dentistry · Closter, NJ · Bergen County</Eyebrow>
+      <h1 class="hero-h1">
+        10,000+ Cases. <em>98.4% 10-Year Success Rate.</em>
+      </h1>
+      <p class="sub">
+        Bergen County's Most Trusted Implant Surgeon — Evidence-Based ·
+        Minimally Invasive · Less Pain
+      </p>
+      <hr class="hairline" />
+      <p class="body">
+        Dr. Junho Lee has completed more than 10,000 implant surgeries — from
+        straightforward single-tooth placements to complex full-mouth
+        rehabilitations involving bone grafting and sinus augmentation. What
+        sets his practice apart is not the volume alone, but the outcomes.
+        With a 98.4% implant survival rate tracked over 10-year follow-ups at
+        MEMI Dental, his results speak for themselves.
+      </p>
+    </div>
+  </Section>
+
+  <!-- BEFORE/AFTER -->
+  <Section tone="alt">
+    <Eyebrow>Before &amp; After — Implant Cases</Eyebrow>
+    <h2 class="h2">
+      Precision outcomes. <em>Lasting results.</em>
+    </h2>
+    <div class="cases">
+      <BeforeAfter caseLabel="Case 1" />
+      <BeforeAfter caseLabel="Case 2" />
+      <BeforeAfter caseLabel="Case 3" />
+      <BeforeAfter caseLabel="Case 4" />
+      <BeforeAfter caseLabel="Case 5" />
+    </div>
+  </Section>
+
+  <!-- APPROACH -->
+  <Section tone="default">
+    <Eyebrow>Our Approach</Eyebrow>
+    <h2 class="h2">
+      Evidence-Based. Minimally Invasive. <em>Renowned for Less Pain.</em>
+    </h2>
+
+    <div class="topics">
+      <TopicRow title="98.4% 10-Year Implant Success Rate">
+        <p>
+          Tracked over 10-year follow-ups at MEMI Dental. Dr. Lee's implant
+          survival rate reflects a surgical philosophy built on precision,
+          evidence, and the patience to do every case right — regardless of
+          complexity.
+        </p>
+      </TopicRow>
+      <TopicRow title="Dozens of Peer-Reviewed Publications">
+        <p>
+          Dr. Lee has published dozens of peer-reviewed articles on implant
+          dentistry and bone graft materials — research that directly informs
+          how he plans and performs every case. His protocols are practiced,
+          refined, and proven.
+        </p>
+      </TopicRow>
+      <TopicRow title="Educator to Implant Surgeons Worldwide">
+        <p>
+          Beyond his clinical practice, Dr. Lee has dedicated a significant
+          part of his career to training young dentists worldwide — sharing
+          surgical techniques, diagnostic thinking, and evidence-based
+          principles.
+        </p>
+      </TopicRow>
+    </div>
+  </Section>
+
+  <!-- IMPLANT PROCEDURES -->
+  <Section tone="alt">
+    <Eyebrow>Implant Procedures</Eyebrow>
+    <h2 class="h2">
+      From simple to complex <em>— every case treated with equal precision.</em>
+    </h2>
+
+    <div class="proc-card">
+      <TopicRow title="Single Tooth Implant">
+        <p>
+          Replace a single missing tooth with a permanent, natural-looking
+          implant — no impact on surrounding teeth. The gold standard for
+          single-tooth replacement.
+        </p>
+      </TopicRow>
+      <TopicRow title="Multiple Implants & Full Mouth">
+        <p>
+          From implant-supported bridges to complete full-mouth
+          rehabilitations — Dr. Lee's extensive experience ensures
+          predictable, exceptional outcomes at every level of complexity.
+        </p>
+      </TopicRow>
+      <TopicRow title="Bone Grafting & Sinus Augmentation">
+        <p>
+          Where bone volume is insufficient, Dr. Lee's advanced grafting
+          techniques — supported by dozens of published research studies —
+          create the ideal foundation for long-term implant success.
+        </p>
+      </TopicRow>
+      <TopicRow title="Implant Maintenance & Follow-Up">
+        <p>
+          Our 10-year follow-up data reflects our commitment to long-term
+          outcomes. We don't just place implants — we care for them, and for
+          you, for years to come.
+        </p>
+      </TopicRow>
+    </div>
+  </Section>
+
+  <!-- CLOSING -->
+  <Section tone="default" pad="lg">
+    <div class="closing">
+      <h2 class="closing-h2">
+        The implant you deserve. <em>The precision you can trust.</em>
+      </h2>
+      <p class="closing-body">
+        Book an implant consultation at MEMI Dental in Closter, NJ. Dr. Lee
+        will review your case personally and build a plan entirely around
+        your needs.
+      </p>
+      <Button href="#book">Book an Implant Consultation</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .hero {
+    max-width: 740px;
+  }
+  .hero-h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.12;
+    color: var(--ink);
+    margin: 0;
+    max-width: 14ch;
+  }
+  .hero-h1 em {
+    font-style: italic;
+  }
+  .sub {
+    margin: 18px 0 0;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .hairline {
+    border: 0;
+    height: 1px;
+    background: var(--rule);
+    margin: 28px 0 22px;
+    width: 100%;
+    max-width: 460px;
+  }
+  .body {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 60ch;
+    margin: 0;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+    color: var(--ink);
+    margin: 18px 0 32px;
+    max-width: 26ch;
+    line-height: 1.18;
+  }
+  .cases {
+    margin-top: 24px;
+  }
+  .proc-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule-soft);
+    padding: 8px 32px;
+    margin-top: 24px;
+  }
+  .closing {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .closing-h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.18;
+    max-width: 22ch;
+  }
+  .closing-h2 em {
+    font-style: italic;
+  }
+  .closing-body {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+    max-width: 52ch;
+    margin: 0 0 12px;
+  }
+  @media (max-width: 560px) {
+    .proc-card {
+      padding: 0 22px;
+    }
+  }
+</style>

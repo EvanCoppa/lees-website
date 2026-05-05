@@ -1,0 +1,50 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  eyebrow?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaVariant?: "outline" | "solid";
+}
+const {
+  eyebrow,
+  ctaLabel = "Book a Consultation",
+  ctaHref = "#book",
+  ctaVariant = "outline",
+} = Astro.props;
+---
+
+<div class="cta-block">
+  <slot name="heading" />
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <div class="body">
+    <slot />
+  </div>
+  <div class="action">
+    <Button href={ctaHref} variant={ctaVariant}>{ctaLabel}</Button>
+  </div>
+</div>
+
+<style>
+  .cta-block {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 0;
+  }
+  .eyebrow {
+    margin: 4px 0;
+  }
+  .body {
+    max-width: 56ch;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  .action {
+    margin-top: 18px;
+  }
+</style>

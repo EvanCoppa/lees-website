@@ -1,0 +1,46 @@
+---
+interface Props {
+  attribution?: string;
+}
+const { attribution } = Astro.props;
+---
+
+<figure class="quote">
+  <blockquote>
+    <slot />
+  </blockquote>
+  {
+    attribution && (
+      <figcaption>
+        <span>{attribution}</span>
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .quote {
+    margin: 0;
+    text-align: center;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  figcaption {
+    margin-top: 32px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+</style>

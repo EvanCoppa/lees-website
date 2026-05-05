@@ -1,0 +1,48 @@
+---
+interface Props {
+  category: string;
+  title: string;
+}
+const { category, title } = Astro.props;
+---
+
+<article class="card">
+  <p class="category">{category}</p>
+  <h3 class="title">{title}</h3>
+  <p class="copy"><slot /></p>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .card:first-of-type {
+    border-top: 0;
+  }
+  .category {
+    margin: 0 0 4px;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .copy {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+    max-width: 88ch;
+  }
+</style>

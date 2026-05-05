@@ -1,0 +1,33 @@
+---
+interface Props {
+  variant?: "default" | "soft";
+  margin?: "default" | "sm" | "lg" | "none";
+}
+const { variant = "default", margin = "default" } = Astro.props;
+---
+
+<hr class:list={["rule", `variant-${variant}`, `margin-${margin}`]} />
+
+<style>
+  .rule {
+    border: 0;
+    height: 1px;
+    background: var(--rule);
+    width: 100%;
+  }
+  .variant-soft {
+    background: var(--rule-soft);
+  }
+  .margin-default {
+    margin: 40px 0;
+  }
+  .margin-sm {
+    margin: 24px 0;
+  }
+  .margin-lg {
+    margin: 64px 0;
+  }
+  .margin-none {
+    margin: 0;
+  }
+</style>

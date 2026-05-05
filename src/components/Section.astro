@@ -1,0 +1,54 @@
+---
+interface Props {
+  tone?: "default" | "alt" | "dark";
+  id?: string;
+  narrow?: boolean;
+  divider?: boolean;
+  pad?: "default" | "sm" | "lg";
+}
+
+const {
+  tone = "default",
+  id,
+  narrow = false,
+  divider = true,
+  pad = "default",
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    "section",
+    `tone-${tone}`,
+    !divider && "no-divider",
+    pad !== "default" && `pad-${pad}`,
+  ]}
+>
+  <div class:list={["container", narrow && "narrow"]}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section.no-divider + .section {
+    border-top: 0;
+  }
+  .section + .section.no-divider {
+    border-top: 0;
+  }
+  .pad-sm {
+    padding: 60px 0;
+  }
+  .pad-lg {
+    padding: 132px 0;
+  }
+  @media (max-width: 720px) {
+    .pad-sm {
+      padding: 44px 0;
+    }
+    .pad-lg {
+      padding: 80px 0;
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+interface Props {
+  name: string;
+  title: string;
+  photoLabel?: string;
+}
+const { name, title, photoLabel } = Astro.props;
+---
+
+<article class="team">
+  <div class="photo">
+    <span class="ph-label">{photoLabel ?? "PHOTO"}</span>
+  </div>
+  <div class="meta">
+    <h3 class="name">{name}</h3>
+    <p class="title">{title}</p>
+    <p class="bio"><slot /></p>
+  </div>
+</article>
+
+<style>
+  .team {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .photo {
+    background: var(--bg-card);
+    border: 1px solid var(--rule-soft);
+    aspect-ratio: 16/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ph-label {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 500;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .title {
+    margin: 0 0 14px;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .bio {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 80ch;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+interface Props {
+  href?: string;
+  variant?: "outline" | "solid" | "ghost";
+  size?: "default" | "lg";
+}
+
+const { href = "#book", variant = "outline", size = "default" } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={href}
+  class:list={["btn", `variant-${variant}`, `size-${size}`]}
+>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 28px;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .variant-outline {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+  }
+  .variant-outline:hover {
+    background: var(--ink);
+    color: var(--bg);
+    opacity: 1;
+  }
+
+  .variant-solid {
+    background: var(--accent);
+    color: var(--ink);
+    border: 1px solid var(--accent);
+  }
+  .variant-solid:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    opacity: 1;
+  }
+
+  .variant-ghost {
+    color: var(--ink);
+    border: 1px solid transparent;
+    background: transparent;
+  }
+
+  .size-lg {
+    height: 60px;
+    padding: 0 36px;
+  }
+</style>

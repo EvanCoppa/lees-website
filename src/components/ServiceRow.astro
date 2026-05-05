@@ -1,0 +1,70 @@
+---
+interface Props {
+  category: string;
+  title: string;
+  href?: string;
+}
+const { category, title, href } = Astro.props;
+const TitleTag = href ? "a" : "span";
+---
+
+<div class="service-row">
+  <p class="category">{category}</p>
+  <div class="body">
+    <h3 class="title">
+      <TitleTag href={href}>{title}</TitleTag>
+    </h3>
+    <p class="copy"><slot /></p>
+  </div>
+</div>
+
+<style>
+  .service-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .service-row:first-of-type {
+    border-top: 0;
+  }
+  .category {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 4px 0 0;
+  }
+  .body {
+    max-width: 78ch;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .title a {
+    color: var(--ink);
+  }
+  .title a:hover {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+  .copy {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin: 0;
+  }
+  @media (max-width: 720px) {
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 22px 0;
+    }
+  }
+</style>

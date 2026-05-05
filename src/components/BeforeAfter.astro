@@ -1,0 +1,52 @@
+---
+interface Props {
+  caseLabel: string;
+  height?: string;
+}
+const { caseLabel, height = "260px" } = Astro.props;
+---
+
+<div class="case">
+  <div class="frame" style={`min-height:${height};`}>
+    <span class="midlabel">BEFORE</span>
+  </div>
+  <div class="frame" style={`min-height:${height};`}>
+    <span class="midlabel">AFTER</span>
+  </div>
+  <p class="case-label">{caseLabel}</p>
+</div>
+
+<style>
+  .case {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .frame {
+    width: 100%;
+    background: transparent;
+    border: 1px dashed var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .frame + .frame {
+    border-top: 0;
+  }
+  .midlabel {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .case-label {
+    text-align: center;
+    margin: 12px 0 36px;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+</style>

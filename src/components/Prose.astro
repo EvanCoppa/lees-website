@@ -1,0 +1,39 @@
+---
+interface Props {
+  align?: "left" | "center";
+  size?: "default" | "lead";
+  tone?: "default" | "muted";
+}
+const { align = "left", size = "default", tone = "default" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "prose",
+    `align-${align}`,
+    `size-${size}`,
+    `tone-${tone}`,
+  ]}
+>
+  <slot />
+</div>
+
+<style>
+  .prose {
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+  .align-center {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .size-lead {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .tone-muted {
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,188 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import TopicRow from "../components/TopicRow.astro";
+import InsetCard from "../components/InsetCard.astro";
+
+const title = "Dental Insurance Closter NJ | In-House Dental Plan & Flexible Payment | MEMI Dental";
+const description =
+  "MEMI Dental accepts most major dental insurance. No insurance? Our in-house dental membership plan covers exams, cleanings & discounts — no waiting periods. Flexible financing. Bergen County NJ.";
+---
+
+<Layout title={title} description={description}>
+  <Section tone="default" pad="lg">
+    <div class="hero">
+      <Eyebrow>Insurance &amp; Payment · Closter, NJ</Eyebrow>
+      <h1 class="hero-h1">
+        Dental Insurance in NJ <em>— We Make Quality Care Accessible.</em>
+      </h1>
+      <hr class="hairline" />
+      <p class="body">
+        We accept most major PPO plans, offer flexible monthly financing, and
+        provide an In-House Membership Plan for patients without insurance —
+        so cost is never a barrier to a healthy, confident smile.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <Eyebrow>Coverage</Eyebrow>
+    <h2 class="h2">
+      We accept most major <em>dental insurance plans in Bergen County.</em>
+    </h2>
+    <div class="topics">
+      <TopicRow title="Most Major PPO Plans Accepted">
+        <p>
+          At MEMI Dental in Closter, NJ, we accept most major PPO dental
+          insurance plans and handle all claims and pre-authorizations on
+          your behalf. Our team will review your benefits before your
+          appointment so there are no surprises — only clarity.
+        </p>
+      </TopicRow>
+      <TopicRow title="No Insurance? Our In-House Membership Plan">
+        <p>
+          We believe access to quality dental care should not depend on
+          having the right insurance plan. Our MEMI In-House Dental
+          Membership Plan gives you immediate access to preventive care and
+          significant discounts on all treatments — no deductibles, no
+          waiting periods, no claim denials.
+        </p>
+        <p>For detailed information, please contact our representative.</p>
+      </TopicRow>
+      <TopicRow title="Flexible Payment Plans — CareCredit & More">
+        <p>
+          We offer flexible monthly payment plans and financing options
+          through CareCredit and other providers — so that the cost of care
+          never stands between you and the smile you deserve.
+        </p>
+      </TopicRow>
+      <TopicRow title="Korean & English Speaking Dental Billing Team">
+        <p>
+          Navigating dental insurance can be confusing. Our Korean and
+          English-speaking billing team is here to simplify the process —
+          explaining your coverage, submitting your claims, and finding
+          every benefit available to you.
+        </p>
+      </TopicRow>
+    </div>
+  </Section>
+
+  <Section tone="default">
+    <Eyebrow>At a Glance</Eyebrow>
+    <h2 class="h2">
+      Two paths. <em>One promise.</em>
+    </h2>
+    <div class="cards">
+      <InsetCard
+        title="MEMI In-House Dental Plan"
+        subtitle="No Insurance? No Problem."
+      >
+        <ul>
+          <li>No deductibles · No waiting periods · No claim denials</li>
+          <li>Predictable annual cost</li>
+          <li>Please contact our representative for full plan details</li>
+        </ul>
+      </InsetCard>
+      <InsetCard
+        title="Dental Insurance & Financing"
+        subtitle="We Work With Your Budget"
+      >
+        <ul>
+          <li>Most major PPO insurance plans accepted</li>
+          <li>We handle claims and pre-authorizations</li>
+          <li>Flexible monthly payment plans available</li>
+          <li>CareCredit &amp; financing options</li>
+          <li>Korean &amp; English speaking billing team</li>
+        </ul>
+      </InsetCard>
+    </div>
+  </Section>
+
+  <Section tone="alt" pad="lg">
+    <div class="closing">
+      <h2 class="closing-h2">
+        Quality care, <em>made accessible.</em>
+      </h2>
+      <p class="closing-body">
+        Talk to our team about your insurance and payment options.
+      </p>
+      <Button href="#book">Book a Consultation</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .hero {
+    max-width: 760px;
+  }
+  .hero-h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.3rem);
+    font-weight: 500;
+    line-height: 1.14;
+    color: var(--ink);
+    margin: 0;
+    max-width: 22ch;
+  }
+  .hero-h1 em {
+    font-style: italic;
+  }
+  .hairline {
+    border: 0;
+    height: 1px;
+    background: var(--rule);
+    margin: 28px 0 22px;
+    width: 100%;
+    max-width: 460px;
+  }
+  .body {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 62ch;
+    margin: 0;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+    color: var(--ink);
+    margin: 18px 0 32px;
+    max-width: 26ch;
+    line-height: 1.18;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 760px;
+  }
+  .closing {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .closing-h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--ink);
+    margin: 0;
+    max-width: 22ch;
+  }
+  .closing-h2 em {
+    font-style: italic;
+  }
+  .closing-body {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+    max-width: 52ch;
+    margin: 0 0 12px;
+  }
+</style>

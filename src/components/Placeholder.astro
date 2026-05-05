@@ -1,0 +1,49 @@
+---
+interface Props {
+  label?: string;
+  ratio?: string; /* e.g. "16/9", "4/3", "1/1" */
+  height?: string; /* explicit min-height */
+  variant?: "default" | "dotted";
+}
+
+const {
+  label = "PHOTO",
+  ratio,
+  height,
+  variant = "default",
+} = Astro.props;
+
+const style = [
+  ratio && `aspect-ratio: ${ratio};`,
+  height && `min-height: ${height};`,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class:list={["placeholder", `variant-${variant}`]} style={style}>
+  <span class="ph-label">{label}</span>
+</div>
+
+<style>
+  .placeholder {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--rule-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-faint);
+  }
+  .variant-dotted {
+    border-style: dashed;
+    background: transparent;
+  }
+  .ph-label {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+</style>

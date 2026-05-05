@@ -1,0 +1,14 @@
+---
+interface Props {
+  as?: "p" | "span" | "div";
+}
+const { as: Tag = "p" } = Astro.props;
+---
+
+<Tag class="eyebrow"><slot /></Tag>
+
+<style>
+  .eyebrow {
+    margin-bottom: 28px;
+  }
+</style>
