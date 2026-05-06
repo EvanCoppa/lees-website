@@ -6,3 +6,7 @@ dist
 .env.local
 .vscode
 .vercel
+
+# Large video files - stored separately in Documents/Dr-Lees-Website-LargeFiles
+*.mp4
+*.MP4
