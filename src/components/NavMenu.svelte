@@ -133,6 +133,7 @@
     flex-direction: column;
     gap: 5px;
     padding: 10px 0;
+    margin-left: auto;
   }
   .hamburger span {
     display: block;
