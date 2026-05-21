@@ -6,7 +6,7 @@ interface Props {
   name: string;
   title: string;
   photoLabel?: string;
-  image?: ImageMetadata;
+  image?: ImageMetadata | string;
   imageAlt?: string;
   imagePosition?: string;
 }
@@ -16,12 +16,21 @@ const { name, title, photoLabel, image, imageAlt, imagePosition } = Astro.props;
 <article class="team">
   <div class="photo">
     {image ? (
-      <Image
-        src={image}
-        alt={imageAlt ?? name}
-        class="photo-img"
-        style={imagePosition ? `object-position: ${imagePosition};` : undefined}
-      />
+      typeof image === "string" ? (
+        <img
+          src={image}
+          alt={imageAlt ?? name}
+          class="photo-img"
+          style={imagePosition ? `object-position: ${imagePosition};` : undefined}
+        />
+      ) : (
+        <Image
+          src={image}
+          alt={imageAlt ?? name}
+          class="photo-img"
+          style={imagePosition ? `object-position: ${imagePosition};` : undefined}
+        />
+      )
     ) : (
       <span class="ph-label">{photoLabel ?? "PHOTO"}</span>
     )}

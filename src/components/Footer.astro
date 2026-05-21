@@ -2,35 +2,42 @@
 import LanguageToggle from "./LanguageToggle.astro";
 import { useT, localizedPath } from "../i18n";
 import type { Locale } from "../i18n";
+import type { SiteSettings } from "../lib/content";
 
 interface Props {
   locale: Locale;
+  settings?: SiteSettings;
 }
 
-const { locale } = Astro.props;
+const { locale, settings } = Astro.props;
 const t = useT(locale);
 const path = Astro.url.pathname;
+const footer = settings?.footer?.[locale] ?? t.footer;
 
-const services: [string, string][] = [
-  [localizedPath("/veneers", locale), t.services.veneers],
-  [localizedPath("/implants", locale), t.services.implants],
-  [localizedPath("/invisalign", locale), t.services.invisalign],
-  [localizedPath("/botox", locale), t.services.botox],
-  [localizedPath("/restorative", locale), t.services.crown],
-  [localizedPath("/teeth-whitening", locale), t.services.whitening],
-  [localizedPath("/preventive-care", locale), t.services.preventive],
-  [localizedPath("/urgent-care", locale), t.services.emergency],
-  [localizedPath("/family-care", locale), t.services.family],
-];
+const services: [string, string][] =
+  settings?.serviceNav?.map((service) => [
+    localizedPath(service.href, locale),
+    service.label?.[locale] ?? service.label?.en ?? service.key,
+  ]) ?? [
+    [localizedPath("/veneers", locale), t.services.veneers],
+    [localizedPath("/implants", locale), t.services.implants],
+    [localizedPath("/invisalign", locale), t.services.invisalign],
+    [localizedPath("/botox", locale), t.services.botox],
+    [localizedPath("/restorative", locale), t.services.crown],
+    [localizedPath("/teeth-whitening", locale), t.services.whitening],
+    [localizedPath("/preventive-care", locale), t.services.preventive],
+    [localizedPath("/urgent-care", locale), t.services.emergency],
+    [localizedPath("/family-care", locale), t.services.family],
+  ];
 
 const homeAnchor = (hash: string) =>
   locale === "ko" ? `/ko${hash}` : hash;
 
 const practice: [string, string][] = [
-  [localizedPath("/experience", locale), t.footer.experienceLink],
-  [homeAnchor("/#team"), t.footer.teamLink],
-  [localizedPath("/insurance", locale), t.footer.insuranceLink],
-  ["#nyc", t.footer.nyc],
+  [localizedPath("/experience", locale), footer.experienceLink],
+  [homeAnchor("/#team"), footer.teamLink],
+  [localizedPath("/insurance", locale), footer.insuranceLink],
+  ["#nyc", footer.nyc],
 ];
 ---
 
@@ -41,16 +48,16 @@ const practice: [string, string][] = [
         <span class="brand-mark">MEMI</span>
         <span class="brand-sub">DENTAL</span>
       </div>
-      <p>{t.footer.address}</p>
-      <p>{t.footer.bilingual}</p>
-      <p class="muted">{t.footer.formerly}</p>
+      <p>{footer.address}</p>
+      <p>{footer.bilingual}</p>
+      <p class="muted">{footer.formerly}</p>
       <div class="footer-lang">
         <LanguageToggle locale={locale} pathname={path} variant="footer" />
       </div>
     </div>
 
     <div class="block">
-      <h4>{t.footer.services}</h4>
+      <h4>{footer.services}</h4>
       <ul>
         {services.map(([href, label]) => (
           <li><a href={href}>{label}</a></li>
@@ -59,7 +66,7 @@ const practice: [string, string][] = [
     </div>
 
     <div class="block">
-      <h4>{t.footer.practice}</h4>
+      <h4>{footer.practice}</h4>
       <ul>
         {practice.map(([href, label]) => (
           <li><a href={href}>{label}</a></li>
@@ -68,17 +75,17 @@ const practice: [string, string][] = [
     </div>
 
     <div class="block">
-      <h4>{t.footer.contact}</h4>
+      <h4>{footer.contact}</h4>
       <ul>
-        <li><a href="https://app.nexhealth.com/appt/j-park-dental?lid=194828">{t.footer.bookLink}</a></li>
-        <li>{t.footer.address}</li>
-        <li><a href="https://instagram.com/smiledoctorlee" target="_blank" rel="noopener">@smiledoctorlee</a></li>
+        <li><a href={settings?.bookingUrl ?? "https://app.nexhealth.com/appt/j-park-dental?lid=194828"}>{footer.bookLink}</a></li>
+        <li>{footer.address}</li>
+        <li><a href={settings?.instagramUrl ?? "https://instagram.com/smiledoctorlee"} target="_blank" rel="noopener">{settings?.instagramLabel ?? "@smiledoctorlee"}</a></li>
       </ul>
     </div>
   </div>
 
   <div class="legal">
-    <span>{t.footer.rights}</span>
+    <span>{footer.rights}</span>
   </div>
 </footer>
 

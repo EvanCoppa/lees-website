@@ -1,17 +1,17 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import KoStub from "../../components/KoStub.astro";
+import CmsPage from "../../components/CmsPage.astro";
+import { getPageContent, getSiteSettings } from "../../lib/content";
 
-const title = "MEMI 경험 | 럭셔리 코스메틱 치과 NJ | MEMI Dental Closter";
-const description =
-  "뉴저지 Closter의 새로운 치과 진료 기준 — MEMI Dental. 정밀함, 예술성, 그리고 진심 어린 따뜻함. 셀럽 · 운동선수 · 가족이 신뢰하는 한인 치과의 특별한 경험.";
+const page = await getPageContent("ko", "experience");
+const settings = await getSiteSettings();
 ---
 
-<Layout title={title} description={description} locale="ko">
-  <KoStub
-    eyebrow="MEMI 경험 · Closter, NJ"
-    heading="이곳은 일반적인 치과가 아닙니다."
-    intro="문을 들어서는 순간부터 차이를 느끼실 수 있습니다. 진료의 질뿐 아니라, 환자분이 느끼시는 감각의 차이 — 서두르지 않고, 충분히 듣고, 집처럼 편안한. 그것이 MEMI의 기준입니다."
-    englishHref="/experience"
-  />
+<Layout
+  title={page.seo.title}
+  description={page.seo.description}
+  locale="ko"
+  settings={settings}
+>
+  <CmsPage page={page} settings={settings} />
 </Layout>

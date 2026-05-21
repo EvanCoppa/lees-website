@@ -7,7 +7,7 @@ interface Props {
   ratio?: string; /* e.g. "16/9", "4/3", "1/1" */
   height?: string; /* explicit min-height */
   variant?: "default" | "dotted";
-  image?: ImageMetadata;
+  image?: ImageMetadata | string;
   alt?: string;
 }
 
@@ -30,7 +30,11 @@ const style = [
 
 <div class:list={["placeholder", `variant-${variant}`, image && "has-image"]} style={style}>
   {image ? (
-    <Image src={image} alt={alt ?? label} class="ph-img" />
+    typeof image === "string" ? (
+      <img src={image} alt={alt ?? label} class="ph-img" />
+    ) : (
+      <Image src={image} alt={alt ?? label} class="ph-img" />
+    )
   ) : (
     <span class="ph-label">{label}</span>
   )}

@@ -5,9 +5,9 @@ import type { ImageMetadata } from "astro";
 interface Props {
   caseLabel: string;
   height?: string;
-  before?: ImageMetadata;
-  after?: ImageMetadata;
-  composite?: ImageMetadata;
+  before?: ImageMetadata | string;
+  after?: ImageMetadata | string;
+  composite?: ImageMetadata | string;
   alt?: string;
 }
 const {
@@ -23,20 +23,32 @@ const {
 <div class="case">
   {composite ? (
     <div class="frame composite" style={`min-height:${height};`}>
-      <Image src={composite} alt={alt ?? caseLabel} class="ba-img" />
+      {typeof composite === "string" ? (
+        <img src={composite} alt={alt ?? caseLabel} class="ba-img" />
+      ) : (
+        <Image src={composite} alt={alt ?? caseLabel} class="ba-img" />
+      )}
     </div>
   ) : (
     <>
       <div class="frame" style={`min-height:${height};`}>
         {before ? (
-          <Image src={before} alt={`${alt ?? caseLabel} — before`} class="ba-img" />
+          typeof before === "string" ? (
+            <img src={before} alt={`${alt ?? caseLabel} — before`} class="ba-img" />
+          ) : (
+            <Image src={before} alt={`${alt ?? caseLabel} — before`} class="ba-img" />
+          )
         ) : (
           <span class="midlabel">BEFORE</span>
         )}
       </div>
       <div class="frame" style={`min-height:${height};`}>
         {after ? (
-          <Image src={after} alt={`${alt ?? caseLabel} — after`} class="ba-img" />
+          typeof after === "string" ? (
+            <img src={after} alt={`${alt ?? caseLabel} — after`} class="ba-img" />
+          ) : (
+            <Image src={after} alt={`${alt ?? caseLabel} — after`} class="ba-img" />
+          )
         ) : (
           <span class="midlabel">AFTER</span>
         )}

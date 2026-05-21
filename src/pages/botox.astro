@@ -1,136 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Section from "../components/Section.astro";
-import Eyebrow from "../components/Eyebrow.astro";
-import Button from "../components/Button.astro";
-import TopicRow from "../components/TopicRow.astro";
+import CmsPage from "../components/CmsPage.astro";
+import { getPageContent, getSiteSettings } from "../lib/content";
 
-const title = "Dental Botox NJ | Cosmetic & Therapeutic Botox Closter Bergen County | MEMI Dental";
-const description =
-  "Certified Botox® provider in Closter, NJ. Cosmetic Botox for natural facial rejuvenation and therapeutic Botox for TMJ pain & bruxism. Dr. Jihye Park — aesthetic dental specialist. Serving Bergen County & NY.";
+const page = await getPageContent("en", "botox");
+const settings = await getSiteSettings();
 ---
 
-<Layout title={title} description={description}>
-  <Section tone="default" pad="lg">
-    <div class="hero">
-      <Eyebrow>Aesthetic · Closter, NJ · Bergen County</Eyebrow>
-      <h1 class="hero-h1">
-        Dental Botox in Closter, NJ <em>— Aesthetic & Therapeutic Treatment.</em>
-      </h1>
-      <hr class="hairline" />
-      <p class="body">
-        Certified Botox® provider in Closter, NJ. Whether for cosmetic
-        refreshment or therapeutic relief from jaw tension and grinding,
-        every treatment is approached with the eye of an aesthetic dental
-        specialist.
-      </p>
-    </div>
-  </Section>
-
-  <Section tone="alt">
-    <Eyebrow>Treatments</Eyebrow>
-    <h2 class="h2">
-      Two purposes. <em>One careful hand.</em>
-    </h2>
-    <div class="topics">
-      <TopicRow title="Cosmetic Botox NJ — Natural, Refreshed Results">
-        <p>
-          Dr. Jihye Park administers Botox® with the eye of an aesthetic
-          dental specialist — considering how every treatment interacts with
-          your smile, your facial structure, and your overall appearance. The
-          goal is always a refreshed, natural result that enhances — never
-          alters — who you are.
-        </p>
-      </TopicRow>
-      <TopicRow title="Therapeutic Botox for TMJ & Teeth Grinding">
-        <p>
-          Botox® is one of the most effective non-surgical treatments for TMJ
-          pain, jaw tension, and bruxism (teeth grinding). By relaxing the
-          overactive muscles responsible for clenching and grinding,
-          therapeutic Botox can provide significant relief — often within
-          days — and protect your teeth from further damage.
-        </p>
-      </TopicRow>
-    </div>
-  </Section>
-
-  <Section tone="default" pad="lg">
-    <div class="closing">
-      <h2 class="closing-h2">
-        A consultation, <em>tailored to you.</em>
-      </h2>
-      <p class="closing-body">
-        Book a Botox consultation with Dr. Park at MEMI Dental in Closter, NJ.
-      </p>
-      <Button href="https://app.nexhealth.com/appt/j-park-dental?lid=194828">Book a Consultation</Button>
-    </div>
-  </Section>
+<Layout
+  title={page.seo.title}
+  description={page.seo.description}
+  settings={settings}
+>
+  <CmsPage page={page} settings={settings} />
 </Layout>
-
-<style>
-  .hero {
-    max-width: 740px;
-  }
-  .hero-h1 {
-    font-size: clamp(2.2rem, 4.6vw, 3.2rem);
-    font-weight: 500;
-    line-height: 1.14;
-    color: var(--ink);
-    margin: 0;
-    max-width: 22ch;
-  }
-  .hero-h1 em {
-    font-style: italic;
-  }
-  .hairline {
-    border: 0;
-    height: 1px;
-    background: var(--rule);
-    margin: 28px 0 22px;
-    width: 100%;
-    max-width: 460px;
-  }
-  .body {
-    color: var(--ink-soft);
-    font-size: 15px;
-    line-height: 1.75;
-    max-width: 60ch;
-    margin: 0;
-  }
-  .h2 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.9rem, 3.4vw, 2.4rem);
-    color: var(--ink);
-    margin: 18px 0 32px;
-    max-width: 22ch;
-    line-height: 1.18;
-  }
-  .closing {
-    text-align: center;
-    max-width: 620px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-  .closing-h2 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    color: var(--ink);
-    margin: 0;
-    max-width: 18ch;
-  }
-  .closing-h2 em {
-    font-style: italic;
-  }
-  .closing-body {
-    color: var(--ink-soft);
-    font-size: 14.5px;
-    line-height: 1.7;
-    max-width: 52ch;
-    margin: 0 0 12px;
-  }
-</style>

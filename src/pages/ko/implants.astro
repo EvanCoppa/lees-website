@@ -1,17 +1,17 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import KoStub from "../../components/KoStub.astro";
+import CmsPage from "../../components/CmsPage.astro";
+import { getPageContent, getSiteSettings } from "../../lib/content";
 
-const title = "뉴저지 임플란트 | 10,000건 이상 임상 | Bergen County 임플란트 전문의 | MEMI Dental";
-const description =
-  "98.4%의 10년 임플란트 생존율. 10,000건 이상의 임상. 이준호 원장 — 근거 중심의 최소 침습 임플란트 수술. 적은 통증, 뛰어난 결과. 뉴저지 Closter.";
+const page = await getPageContent("ko", "implants");
+const settings = await getSiteSettings();
 ---
 
-<Layout title={title} description={description} locale="ko">
-  <KoStub
-    eyebrow="임플란트 진료 · Closter, NJ · Bergen County"
-    heading="10,000건 이상의 임상. 98.4%의 10년 생존율."
-    intro="이준호 원장은 단일 임플란트부터 골이식 · 상악동 거상술이 동반되는 전악 보철까지 10,000건 이상의 임플란트 수술을 시행해 왔습니다. 차별점은 단순히 케이스 수가 아니라 결과 — 10년 추적 데이터 기준 98.4%의 생존율이 이를 증명합니다."
-    englishHref="/implants"
-  />
+<Layout
+  title={page.seo.title}
+  description={page.seo.description}
+  locale="ko"
+  settings={settings}
+>
+  <CmsPage page={page} settings={settings} />
 </Layout>

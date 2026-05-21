@@ -1,0 +1,25 @@
+{
+  "name": "memi-dental-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "schema:validate": "npx sanity@latest schemas validate",
+    "import:production": "npx sanity@latest datasets import -d production ../sanity/import/memi-site-documents.ndjson --replace",
+    "mcp:configure": "npx sanity@latest mcp configure"
+  },
+  "dependencies": {
+    "@sanity/vision": "^4.15.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sanity": "^4.15.0",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "typescript": "^5.9.3"
+  }
+}

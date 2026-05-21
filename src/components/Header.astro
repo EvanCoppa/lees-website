@@ -3,37 +3,44 @@ import NavMenu from "./NavMenu.svelte";
 import LanguageToggle from "./LanguageToggle.astro";
 import { useT, localizedPath } from "../i18n";
 import type { Locale } from "../i18n";
+import type { SiteSettings } from "../lib/content";
 
 interface Props {
   locale: Locale;
+  settings?: SiteSettings;
 }
 
-const { locale } = Astro.props;
+const { locale, settings } = Astro.props;
 const t = useT(locale);
 const path = Astro.url.pathname;
+const nav = settings?.nav?.[locale] ?? t.nav;
 
-const services = [
-  { href: localizedPath("/veneers", locale), label: t.services.veneers },
-  { href: localizedPath("/implants", locale), label: t.services.implants },
-  { href: localizedPath("/invisalign", locale), label: t.services.invisalign },
-  { href: localizedPath("/botox", locale), label: t.services.botox },
-  { href: localizedPath("/restorative", locale), label: t.services.crown },
-  { href: localizedPath("/teeth-whitening", locale), label: t.services.whitening },
-  { href: localizedPath("/preventive-care", locale), label: t.services.preventive },
-  { href: localizedPath("/urgent-care", locale), label: t.services.emergency },
-  { href: localizedPath("/family-care", locale), label: t.services.family },
-];
+const services =
+  settings?.serviceNav?.map((service) => ({
+    href: localizedPath(service.href, locale),
+    label: service.label?.[locale] ?? service.label?.en ?? service.key,
+  })) ?? [
+    { href: localizedPath("/veneers", locale), label: t.services.veneers },
+    { href: localizedPath("/implants", locale), label: t.services.implants },
+    { href: localizedPath("/invisalign", locale), label: t.services.invisalign },
+    { href: localizedPath("/botox", locale), label: t.services.botox },
+    { href: localizedPath("/restorative", locale), label: t.services.crown },
+    { href: localizedPath("/teeth-whitening", locale), label: t.services.whitening },
+    { href: localizedPath("/preventive-care", locale), label: t.services.preventive },
+    { href: localizedPath("/urgent-care", locale), label: t.services.emergency },
+    { href: localizedPath("/family-care", locale), label: t.services.family },
+  ];
 
 const navLabels = {
-  about: t.nav.about,
-  services: t.nav.services,
-  experience: t.nav.experience,
-  insurance: t.nav.insurance,
-  emergency: t.nav.emergency,
-  home: t.nav.home,
-  book: t.nav.book,
-  menuOpen: t.nav.menuOpen,
-  menuClose: t.nav.menuClose,
+  about: nav.about,
+  services: nav.services,
+  experience: nav.experience,
+  insurance: nav.insurance,
+  emergency: nav.emergency,
+  home: nav.home,
+  book: nav.book,
+  menuOpen: nav.menuOpen,
+  menuClose: nav.menuClose,
 };
 
 const navLinks = {
@@ -61,7 +68,7 @@ const navLinks = {
 
     <div class="actions">
       <LanguageToggle locale={locale} pathname={path} />
-      <a class="cta" href="https://app.nexhealth.com/appt/j-park-dental?lid=194828">{t.nav.book}</a>
+      <a class="cta" href={settings?.bookingUrl ?? "https://app.nexhealth.com/appt/j-park-dental?lid=194828"}>{nav.book}</a>
     </div>
   </div>
 </header>

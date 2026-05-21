@@ -1,17 +1,17 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import KoStub from "../../components/KoStub.astro";
+import CmsPage from "../../components/CmsPage.astro";
+import { getPageContent, getSiteSettings } from "../../lib/content";
 
-const title = "Closter NJ 치과 보험 | 자체 멤버십 플랜 · 유연한 결제 | MEMI Dental";
-const description =
-  "MEMI Dental은 대부분의 주요 치과 보험을 받습니다. 보험이 없으시다면? 자체 멤버십 플랜으로 검진 · 스케일링 · 할인 혜택 — 대기 기간 없음. 유연한 파이낸싱. Bergen County NJ.";
+const page = await getPageContent("ko", "insurance");
+const settings = await getSiteSettings();
 ---
 
-<Layout title={title} description={description} locale="ko">
-  <KoStub
-    eyebrow="보험 · 결제 · Closter, NJ"
-    heading="치과 보험 — 양질의 진료를 누구에게나."
-    intro="대부분의 주요 PPO 보험을 받으며, 유연한 월별 결제 플랜과 보험이 없으신 분들을 위한 자체 멤버십 플랜을 제공합니다 — 비용이 건강한 미소의 장벽이 되지 않도록."
-    englishHref="/insurance"
-  />
+<Layout
+  title={page.seo.title}
+  description={page.seo.description}
+  locale="ko"
+  settings={settings}
+>
+  <CmsPage page={page} settings={settings} />
 </Layout>

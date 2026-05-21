@@ -1,17 +1,17 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import KoStub from "../../components/KoStub.astro";
+import CmsPage from "../../components/CmsPage.astro";
+import { getPageContent, getSiteSettings } from "../../lib/content";
 
-const title = "뉴저지 치과 보톡스 | 코스메틱 · 치료용 보톡스 Closter Bergen County | MEMI Dental";
-const description =
-  "뉴저지 Closter 공인 보톡스 시술자. 자연스러운 인상 개선을 위한 코스메틱 보톡스, TMJ 통증 · 이갈이를 위한 치료용 보톡스. 박지혜 원장 — 심미 치과 전문.";
+const page = await getPageContent("ko", "botox");
+const settings = await getSiteSettings();
 ---
 
-<Layout title={title} description={description} locale="ko">
-  <KoStub
-    eyebrow="심미 시술 · Closter, NJ · Bergen County"
-    heading="뉴저지 치과 보톡스 — 심미 · 치료 시술."
-    intro="박지혜 원장은 심미 치과 전문가의 시각으로 보톡스를 시술합니다. 자연스럽고 산뜻한 결과를 — 환자분의 인상을 바꾸지 않고 더욱 돋보이게 만드는 방향으로. TMJ · 이갈이 치료에도 활용됩니다."
-    englishHref="/botox"
-  />
+<Layout
+  title={page.seo.title}
+  description={page.seo.description}
+  locale="ko"
+  settings={settings}
+>
+  <CmsPage page={page} settings={settings} />
 </Layout>

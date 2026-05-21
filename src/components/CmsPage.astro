@@ -1,0 +1,665 @@
+---
+import Section from "./Section.astro";
+import Eyebrow from "./Eyebrow.astro";
+import Button from "./Button.astro";
+import ServiceRow from "./ServiceRow.astro";
+import PillarCard from "./PillarCard.astro";
+import TeamCard from "./TeamCard.astro";
+import TimelineEntry from "./TimelineEntry.astro";
+import InsetCard from "./InsetCard.astro";
+import BeforeAfter from "./BeforeAfter.astro";
+import TopicRow from "./TopicRow.astro";
+import Quote from "./Quote.astro";
+import Placeholder from "./Placeholder.astro";
+import PrincipleRow from "./PrincipleRow.astro";
+import DifferenceCard from "./DifferenceCard.astro";
+import LangNote from "./LangNote.astro";
+import { resolveContentImage } from "../lib/images";
+import type { PageContent, SiteSettings } from "../lib/content";
+
+interface Props {
+  page: PageContent;
+  settings: SiteSettings;
+}
+
+const { page, settings } = Astro.props;
+
+const paragraphs = (value: unknown): string[] => {
+  if (Array.isArray(value)) return value.filter(Boolean).map(String);
+  return value ? [String(value)] : [];
+};
+
+const tone = (section: any) => section.tone ?? "default";
+const pad = (section: any) => section.pad ?? "default";
+const buttonHref = (button: any) => button?.href ?? settings.bookingUrl;
+const buttonVariant = (button: any) => button?.variant ?? "outline";
+---
+
+{
+  page.sections.map((section: any) => (
+    <>
+      {section._type === "homeHeroSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <div class="hero home-hero">
+            <Eyebrow>{section.eyebrow}</Eyebrow>
+            <h1 class="hero-h1" set:html={section.headingHtml} />
+            {section.subline && <p class="hero-sub" set:html={section.subline} />}
+            <hr class="hairline" />
+            {section.tagline && <p class="tagline">{section.tagline}</p>}
+            {paragraphs(section.bodyHtml)[0] && (
+              <p class="lead" set:html={paragraphs(section.bodyHtml)[0]} />
+            )}
+            {section.insetHtml && (
+              <div class="glow-inset">
+                <p set:html={section.insetHtml} />
+              </div>
+            )}
+            {paragraphs(section.bodyHtml).slice(1).map((body) => (
+              <p class="lead" set:html={body} />
+            ))}
+            {section.button?.label && (
+              <div class="hero-cta">
+                <Button href={buttonHref(section.button)} variant={buttonVariant(section.button)}>
+                  <Fragment set:html={section.button.label} />
+                </Button>
+              </div>
+            )}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "heroSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <div class:list={["hero", tone(section) === "dark" && "hero-dark"]}>
+            <Eyebrow>{section.eyebrow}</Eyebrow>
+            <h1 class="hero-h1" set:html={section.headingHtml} />
+            {section.subline && <p class="sub" set:html={section.subline} />}
+            {section.insetHtml && (
+              <div class="lead-inset">
+                <p set:html={section.insetHtml} />
+              </div>
+            )}
+            {!section.insetHtml && <hr class="hairline" />}
+            {section.bodyHtml && (
+              <p class:list={[tone(section) === "dark" ? "hero-body" : "body"]} set:html={section.bodyHtml} />
+            )}
+            {section.button?.label && (
+              <Button href={buttonHref(section.button)} variant={buttonVariant(section.button)}>
+                <Fragment set:html={section.button.label} />
+              </Button>
+            )}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "koStubSection" && (
+        <Section tone={tone(section)} pad={pad(section)}>
+          <div class="stub">
+            <Eyebrow>{section.eyebrow}</Eyebrow>
+            <h1 class="stub-h1" set:html={section.headingHtml} />
+            <p class="intro" set:html={section.introHtml} />
+            <LangNote locale="ko" message={settings.inProgress?.ko} />
+            <div class="actions">
+              <Button href={buttonHref(section.button)}>
+                <Fragment set:html={section.button?.label ?? "예약 문의"} />
+              </Button>
+              <a class="en-link" href={section.englishHref}>
+                {section.englishLabel ?? "View in English"} →
+              </a>
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {section._type === "pillarsSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2 home-h2" set:html={section.headingHtml} />
+          {section.bodyHtml && <p class="lead measure" set:html={section.bodyHtml} />}
+          <hr class="rule-soft" />
+          <div class="pillars">
+            {section.items?.map((item: any) => (
+              <PillarCard title={item.title}>
+                <Fragment set:html={item.bodyHtml} />
+              </PillarCard>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "servicesSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2 svc-h2" set:html={section.headingHtml} />
+          {section.bodyHtml && <p class="lead measure" set:html={section.bodyHtml} />}
+          <div class="svc-card">
+            {section.items?.map((item: any) => (
+              <ServiceRow category={item.category} title={item.title} href={item.href}>
+                <Fragment set:html={item.bodyHtml} />
+              </ServiceRow>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "teamSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2 home-h2" set:html={section.headingHtml} />
+          {section.bodyHtml && <p class="lead measure" set:html={section.bodyHtml} />}
+          <div class="team-stack">
+            {section.members?.map((member: any) => (
+              <TeamCard
+                name={member.name}
+                title={member.title}
+                photoLabel={member.photoLabel}
+                image={resolveContentImage(member.image)}
+                imageAlt={member.image?.alt ?? member.name}
+              >
+                <Fragment set:html={member.bioHtml} />
+              </TeamCard>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "insetCardsSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow><Fragment set:html={section.eyebrow} /></Eyebrow>
+          {section.headingHtml && <h2 class="section-h2" set:html={section.headingHtml} />}
+          {section.bodyHtml && <p class="lead measure" set:html={section.bodyHtml} />}
+          <div class="insurance-stack cards">
+            {section.cards?.map((card: any) => (
+              <InsetCard title={card.title} subtitle={card.subtitle}>
+                {card.bodyHtml && <Fragment set:html={card.bodyHtml} />}
+                {card.listItems?.length > 0 && (
+                  <ul>
+                    {card.listItems.map((item: string) => (
+                      <li set:html={item} />
+                    ))}
+                  </ul>
+                )}
+              </InsetCard>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "timelineSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2 home-h2" set:html={section.headingHtml} />
+          <div class="timeline">
+            {section.items?.map((item: any) => (
+              <TimelineEntry year={item.year} place={item.place} tag={item.tag}>
+                <Fragment set:html={item.bodyHtml} />
+              </TimelineEntry>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "homeFinalCtaSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <div class="final-cta">
+            <h2 class="final-h2" set:html={section.headingHtml} />
+            {section.eyebrow && <p class="eyebrow center" set:html={section.eyebrow} />}
+            {section.bodyHtml && <p class="final-body" set:html={section.bodyHtml} />}
+            {section.button?.label && (
+              <div class="final-action">
+                <Button href={buttonHref(section.button)} variant={buttonVariant(section.button)}>
+                  <Fragment set:html={section.button.label} />
+                </Button>
+              </div>
+            )}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "principlesSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2" set:html={section.headingHtml} />
+          <div class="principles">
+            {section.items?.map((item: any) => (
+              <PrincipleRow number={item.number} title={item.title}>
+                <Fragment set:html={item.bodyHtml} />
+              </PrincipleRow>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "differenceSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2" set:html={section.headingHtml} />
+          <div class="diff-card">
+            {section.items?.map((item: any) => (
+              <DifferenceCard category={item.category} title={item.title}>
+                <Fragment set:html={item.bodyHtml} />
+              </DifferenceCard>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "beforeAfterSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow><Fragment set:html={section.eyebrow} /></Eyebrow>
+          <h2 class="section-h2" set:html={section.headingHtml} />
+          {section.bodyHtml && <p class="body measure" set:html={section.bodyHtml} />}
+          <div class="cases">
+            {section.cases?.map((item: any) => (
+              <BeforeAfter
+                caseLabel={item.caseLabel}
+                height={item.height}
+                before={resolveContentImage(item.before)}
+                after={resolveContentImage(item.after)}
+                composite={resolveContentImage(item.composite)}
+                alt={item.composite?.alt ?? item.before?.alt ?? item.caseLabel}
+              />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {section._type === "topicSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2" set:html={section.headingHtml} />
+          {section.bodyHtml && <p class="body measure" set:html={section.bodyHtml} />}
+          <div class:list={["topics", section.card && "proc-card"]}>
+            {section.topics?.map((item: any) => (
+              <TopicRow title={item.title}>
+                {paragraphs(item.bodyHtml).map((body) => (
+                  <p set:html={body} />
+                ))}
+                {item.listItems?.length > 0 && (
+                  <ul>
+                    {item.listItems.map((listItem: string) => (
+                      <li set:html={listItem} />
+                    ))}
+                  </ul>
+                )}
+              </TopicRow>
+            ))}
+          </div>
+          {section.image && (
+            <div class="wide">
+              <Placeholder
+                label={section.imageLabel}
+                height="320px"
+                image={resolveContentImage(section.image)}
+                alt={section.image?.alt ?? section.imageLabel}
+              />
+            </div>
+          )}
+          {section.callbox && (
+            <div class="callbox">
+              <p class="italic-line">{section.callbox.italicLine}</p>
+              <p class="addr" set:html={section.callbox.address} />
+              <Button
+                href={buttonHref(section.callbox.button)}
+                variant={buttonVariant(section.callbox.button)}
+              >
+                <Fragment set:html={section.callbox.button?.label} />
+              </Button>
+            </div>
+          )}
+        </Section>
+      )}
+
+      {section._type === "textSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <h2 class="section-h2" set:html={section.headingHtml} />
+          {section.bodyHtml && <p class="body measure" set:html={section.bodyHtml} />}
+          {section.quote && (
+            <div class="quote-wrap">
+              <Quote attribution={section.quote.attribution}>
+                <Fragment set:html={section.quote.bodyHtml} />
+              </Quote>
+            </div>
+          )}
+        </Section>
+      )}
+
+      {section._type === "quoteSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <Quote attribution={section.attribution}>
+            <Fragment set:html={section.bodyHtml} />
+          </Quote>
+        </Section>
+      )}
+
+      {section._type === "ctaSection" && (
+        <Section tone={tone(section)} id={section.id} pad={pad(section)}>
+          <div class="closing">
+            <h2 class="closing-h2" set:html={section.headingHtml} />
+            {section.eyebrow && <p class="eyebrow center" set:html={section.eyebrow} />}
+            {section.bodyHtml && <p class="closing-body" set:html={section.bodyHtml} />}
+            {section.button?.label && (
+              <Button href={buttonHref(section.button)} variant={buttonVariant(section.button)}>
+                <Fragment set:html={section.button.label} />
+              </Button>
+            )}
+          </div>
+        </Section>
+      )}
+    </>
+  ))
+}
+
+<style>
+  .hero {
+    max-width: 760px;
+  }
+  .hero-h1 {
+    font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.14;
+    color: var(--ink);
+    margin: 0;
+    max-width: 24ch;
+  }
+  .home-hero .hero-h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+    line-height: 1.1;
+    max-width: none;
+  }
+  .hero-h1 em,
+  .section-h2 em,
+  .closing-h2 em,
+  .final-h2 em,
+  .stub-h1 em {
+    font-style: italic;
+  }
+  .hero-dark .hero-h1 {
+    color: #f4efe8;
+    margin-bottom: 24px;
+  }
+  .hero-sub,
+  .sub {
+    margin: 18px 0 0;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .hero-sub {
+    max-width: 72ch;
+  }
+  .hairline {
+    border: 0;
+    height: 1px;
+    background: var(--rule);
+    margin: 28px 0 22px;
+    width: 100%;
+    max-width: 460px;
+  }
+  .tagline {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 36px;
+  }
+  .lead,
+  .body,
+  .hero-body {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 64ch;
+    margin: 0;
+  }
+  .lead {
+    font-size: 15.5px;
+    margin: 0 0 20px;
+  }
+  .hero-body {
+    color: #b9ad9a;
+    max-width: 56ch;
+    margin: 0 0 32px;
+  }
+  .glow-inset {
+    border: 1px solid var(--rule);
+    padding: 22px 26px;
+    background: var(--bg-alt);
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+    max-width: 60ch;
+    margin: 4px 0 26px;
+  }
+  .glow-inset p {
+    margin: 0;
+  }
+  .lead-inset {
+    border-left: 1px solid var(--rule);
+    padding: 4px 0 4px 22px;
+    margin: 0 0 28px;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+    max-width: 56ch;
+  }
+  .lead-inset p {
+    margin: 0;
+  }
+  .hero-cta {
+    margin-top: 28px;
+  }
+  .section-h2,
+  .closing-h2,
+  .final-h2,
+  .stub-h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+  .section-h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+    margin: 18px 0 32px;
+    max-width: 26ch;
+  }
+  .home-h2 {
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    max-width: 24ch;
+    margin-bottom: 22px;
+  }
+  .svc-h2 {
+    max-width: 28ch;
+  }
+  .measure {
+    margin-bottom: 48px;
+  }
+  .rule-soft {
+    border: 0;
+    height: 1px;
+    background: var(--rule-soft);
+    margin: 56px 0 36px;
+    width: 100%;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px;
+  }
+  .svc-card,
+  .diff-card,
+  .proc-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule-soft);
+    padding: 8px 36px;
+  }
+  .svc-card {
+    margin-top: 56px;
+    background: var(--bg-alt);
+  }
+  .diff-card {
+    margin-top: 48px;
+  }
+  .proc-card {
+    margin-top: 24px;
+  }
+  .team-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-top: 48px;
+  }
+  .insurance-stack,
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 40px;
+    max-width: 760px;
+  }
+  .timeline {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 36px;
+  }
+  .cases {
+    margin-top: 24px;
+  }
+  .topics {
+    margin-bottom: 48px;
+  }
+  .wide {
+    margin-top: 16px;
+  }
+  .quote-wrap {
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .principles {
+    border-top: 1px solid var(--rule-soft);
+  }
+  .callbox {
+    margin: 64px auto 0;
+    max-width: 520px;
+    background: var(--bg-card);
+    text-align: center;
+    padding: 36px 32px;
+    border: 1px solid var(--rule-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .italic-line {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .addr {
+    margin: 0 0 14px;
+    color: var(--ink-muted);
+    font-size: 13.5px;
+  }
+  .closing,
+  .final-cta {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .final-cta {
+    gap: 16px;
+    max-width: 720px;
+  }
+  .closing-h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 0;
+    max-width: 22ch;
+  }
+  .closing-body,
+  .final-body {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.7;
+    max-width: 58ch;
+    margin: 0 0 12px;
+  }
+  .final-h2 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    margin: 0;
+    max-width: 22ch;
+  }
+  .center {
+    text-align: center;
+  }
+  .final-action {
+    margin-top: 8px;
+  }
+  .stub {
+    max-width: 760px;
+  }
+  .stub-h1 {
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    line-height: 1.3;
+    margin: 0 0 22px;
+    max-width: 22ch;
+  }
+  .intro {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.85;
+    max-width: 60ch;
+    margin: 0 0 32px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .en-link {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .en-link:hover {
+    color: var(--ink);
+    opacity: 1;
+  }
+
+  @media (max-width: 880px) {
+    .pillars,
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .timeline {
+      gap: 32px;
+    }
+  }
+  @media (max-width: 560px) {
+    .svc-card,
+    .diff-card,
+    .proc-card {
+      padding: 0 22px;
+    }
+  }
+</style>
